@@ -2,8 +2,8 @@ resource "hcloud_server" "web-server" {
   name         = "web-server"
   image        = "ubuntu-26.04"
   server_type  = "cx23"
-  firewall_ids = [ hcloud_firewall.firewall.id ]
-  ssh_keys     = [ hcloud_ssh_key.notebook_ssh_key.id ]
+  firewall_ids = [hcloud_firewall.firewall.id]
+  ssh_keys     = [hcloud_ssh_key.notebook_ssh_key.id]
   user_data    = <<-EOF
 	#cloud-config
 	package_update: true
