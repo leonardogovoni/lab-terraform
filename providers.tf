@@ -18,14 +18,6 @@ terraform {
   }
 }
 
-# =================================
-
-variable "hetzner_token" {
-  sensitive = true
-}
-
-# =================================
-
 provider "hcloud" {
-  token = var.hetzner_token
+
 }

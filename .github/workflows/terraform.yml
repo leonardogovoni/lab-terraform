@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 env:
-  TF_VAR_hetzner_token: ${{ secrets.HETZNER_TOKEN }}
+  HCLOUD_TOKEN: ${{ secrets.HETZNER_TOKEN }}
   AWS_ENDPOINT_URL_S3: ${{ vars.AWS_ENDPOINT_URL_S3 }}
   AWS_REGION: ${{ vars.AWS_REGION }}
   AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
