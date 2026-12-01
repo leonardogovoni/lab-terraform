@@ -1,4 +1,4 @@
-name: terraform
+name: Terraform plan and apply
 
 on:
   workflow_dispatch:
