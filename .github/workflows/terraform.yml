@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - '**.tf'
+      - '**.yml'
 
 permissions:
   contents: read
@@ -36,3 +37,17 @@ jobs:
         with:
           name: tfplan
           path: tfplan
+
+  apply:
+    needs: plan
+    runs-on: ubuntu-latest
+    environment: confirm
+    steps:
+      - uses: actions/checkout@v7
+      - uses: hashicorp/setup-terraform@v4
+      - uses: actions/download-artifact@v8
+        with:
+          name: tfplan
+          path: .
+      - run: terraform init -input=false
+      - run: terraform apply -input=false tfplan
